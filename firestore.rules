@@ -1,0 +1,84 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Default Rule: Deny all reads and writes unless explicitly allowed below.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // --- Rules for the 'SAW_users' collection ---
+    match /SAW_users/{userId} {
+
+      // CREATE: Allow authenticated users to create their own profile document on signup
+      // Ensure ALL required fields passed from AuthContext are checked here
+      allow create: if request.auth != null
+                    && request.auth.uid == userId
+                    && !exists(/databases/$(database)/documents/SAW_users/$(userId))
+                    && request.resource.data.email == request.auth.token.email
+                    && request.resource.data.role == 'user'
+                    && request.resource.data.keys().hasAll(['email', 'fullName', 'role', 'createdAt', 'lastLogin', 'subscription', 'appointments'])
+                    && request.resource.data.subscription.type == 'free'
+                    && request.resource.data.subscription.status == 'active'
+                    && request.resource.data.subscription.premium_end_date == null; // Explicitly check default subscription fields
+
+      // READ: Allow users to read their own profile, OR allow coaches/admins to read any profile
+      allow read: if request.auth != null
+                  && (
+                    request.auth.uid == userId
+                    || (
+                         exists(/databases/$(database)/documents/SAW_users/$(request.auth.uid)) // Make sure requestor profile exists
+                         && get(/databases/$(database)/documents/SAW_users/$(request.auth.uid)).data.role in ['coach', 'admin']
+                       )
+                  );
+
+      // UPDATE (Self): Allow users to update limited fields on their own profile
+      // Adjust the list based on what users should be able to self-edit
+      allow update: if request.auth != null
+                    && request.auth.uid == userId
+                    && request.resource.data.keys().hasOnly(['fullName', 'lastLogin']); // Example: Only allow these self-edits
+
+      // UPDATE (Coach/Admin): Allow coaches/admins to update only specific fields on any profile
+      // Add 'role' here if coaches should be able to change user roles
+      allow update: if request.auth != null
+                     && exists(/databases/$(database)/documents/SAW_users/$(request.auth.uid)) // Make sure coach profile exists
+                     && get(/databases/$(database)/documents/SAW_users/$(request.auth.uid)).data.role in ['coach', 'admin']
+                     && request.resource.data.keys().hasOnly(['subscription', 'lastLogin', 'role', 'appointments']); // Adjust fields coach can edit
+
+      // DELETE: Deny deleting user profiles
+      allow delete: if false;
+    }
+
+    // --- Rules for the 'appointments' collection ---
+    match /appointments/{appointmentId} {
+
+        // CREATE: Allow any authenticated user to create an appointment request
+        allow create: if request.auth != null
+                      && request.resource.data.userId == request.auth.uid
+                      && request.resource.data.status == 'pending'
+                      && request.resource.data.keys().hasAll(['userId', 'userEmail', 'userName', 'appointmentDate', 'appointmentTime', 'appointmentType', 'status', 'requestedAt', 'notes']);
+
+        // READ: Allow user to read their own appointments OR allow coaches/admins to read any appointment
+        allow read: if request.auth != null
+                    && (
+                        request.auth.uid == resource.data.userId
+                        || (
+                            exists(/databases/$(database)/documents/SAW_users/$(request.auth.uid)) // Make sure requestor profile exists
+                            && get(/databases/$(database)/documents/SAW_users/$(request.auth.uid)).data.role in ['coach', 'admin']
+                           )
+                    );
+
+        // UPDATE: Allow ONLY coaches/admins to update appointments, and ONLY the 'status' field.
+        allow update: if request.auth != null
+                      && exists(/databases/$(database)/documents/SAW_users/$(request.auth.uid)) // Make sure coach profile exists
+                      && get(/databases/$(database)/documents/SAW_users/$(request.auth.uid)).data.role in ['coach', 'admin']
+                      && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status'])
+                      && request.resource.data.status in ['confirmed', 'rejected'];
+
+
+        // DELETE: Deny deleting appointments for now
+        allow delete: if false;
+    }
+  }
+}

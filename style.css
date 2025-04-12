@@ -1,0 +1,234 @@
+:root {
+  --primair: #6B4E37; /* Warme, aardse bruintint */
+  --secundair: #E8DFD4; /* Zachte crèmetint voor achtergrond */
+  --accent: #B88C50; /* Warmere accentkleur voor buttons/highlights */
+  --text: #333333; /* Donkergrijs voor hoofdtekst */
+  --light-text: #666666; /* Lichter grijs voor subtekst */
+  --wit: #FFFFFF; /* Wit voor contrast en kaarten */
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background-color: var(--secundair);
+  color: var(--text);
+  line-height: 1.6;
+}
+
+.container {
+  width: 90%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+h1, h2, h3, h4 {
+  color: var(--primair);
+  margin-bottom: 1rem;
+}
+
+h1 {
+  font-size: 2.5rem;
+  font-weight: 700;
+}
+
+h2 {
+  font-size: 2rem;
+  font-weight: 600;
+  margin-bottom: 2rem;
+}
+
+h3 {
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+
+p {
+  margin-bottom: 1.5rem;
+}
+
+.cta-button {
+  display: inline-block;
+  background-color: var(--accent);
+  color: var(--wit);
+  padding: 15px 30px;
+  border-radius: 5px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 0.3s;
+  text-align: center;
+}
+
+.cta-button:hover {
+  background-color: #A27B45;
+}
+
+section {
+  padding: 5rem 0;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Over pagina stijlen */
+.over-hero {
+  background-color: var(--primair);
+  color: var(--wit);
+  padding: 6rem 0;
+}
+
+.over-hero h1, 
+.over-hero .subtitel {
+  color: var(--wit);
+}
+
+.over-hero-content {
+  display: flex;
+  align-items: center;
+  gap: 3rem;
+}
+
+.over-hero-text {
+  flex: 1;
+}
+
+.over-hero-image {
+  flex: 1;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.over-mij-content {
+  display: flex;
+  gap: 3rem;
+  margin: 2rem 0;
+}
+
+.over-mij-image {
+  flex: 1;
+}
+
+.over-mij-image img {
+  border-radius: 10px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.over-mij-text {
+  flex: 2;
+}
+
+.missie-visie {
+  background-color: var(--secundair);
+  padding: 5rem 0;
+}
+
+.missie-visie-content {
+  display: flex;
+  gap: 3rem;
+}
+
+.missie, .visie {
+  flex: 1;
+  background-color: var(--wit);
+  padding: 2rem;
+  border-radius: 10px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+}
+
+/* Responsieve aanpassingen */
+@media (max-width: 768px) {
+  .over-hero-content, 
+  .over-mij-content, 
+  .missie-visie-content {
+    flex-direction: column;
+  }
+  
+  .over-hero-image {
+    order: -1;
+  }
+}
+
+/* Footer stijlen */
+footer {
+  background-color: var(--primair);
+  color: var(--wit);
+  padding: 4rem 0 2rem;
+}
+
+.footer-content {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3rem;
+  margin-bottom: 3rem;
+}
+
+.footer-logo {
+  flex: 1;
+  min-width: 250px;
+}
+
+.footer-logo img {
+  width: 180px;
+  margin-bottom: 1rem;
+}
+
+.footer-links, .footer-contact {
+  flex: 1;
+  min-width: 250px;
+}
+
+.footer-links ul {
+  list-style: none;
+}
+
+.footer-links ul li {
+  margin-bottom: 0.5rem;
+}
+
+.footer-links ul li a {
+  color: var(--wit);
+  text-decoration: none;
+  transition: color 0.3s;
+}
+
+.footer-links ul li a:hover {
+  color: var(--accent);
+}
+
+.social-icons {
+  display: flex;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.social-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  background-color: rgba(255,255,255,0.1);
+  border-radius: 50%;
+  transition: background-color 0.3s;
+}
+
+.social-icon:hover {
+  background-color: var(--accent);
+}
+
+.social-icon img {
+  width: 20px;
+  height: 20px;
+}
+
+.footer-bottom {
+  border-top: 1px solid rgba(255,255,255,0.1);
+  padding-top: 2rem;
+  text-align: center;
+} 

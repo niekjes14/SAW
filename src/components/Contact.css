@@ -1,0 +1,227 @@
+.contact-page {
+  font-family: 'Cormorant Garamond', serif;
+}
+
+.contact-hero {
+  background-color: var(--primary-color, #8B7D6B);
+  color: white;
+  padding: 5rem 2rem;
+  text-align: center;
+  background-image: linear-gradient(rgba(0,0,0,0.2), rgba(0,0,0,0.2));
+  background-size: cover;
+  background-position: center;
+}
+
+.contact-hero-content {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.contact-hero h1 {
+  font-size: 3.5rem;
+  font-weight: 500;
+  margin-bottom: 1rem;
+}
+
+.contact-hero p {
+  font-size: 1.5rem;
+  opacity: 0.9;
+  max-width: 600px;
+  margin: 0 auto;
+  font-weight: 400;
+}
+
+.contact-info {
+  padding: 5rem 2rem;
+}
+
+.contact-info-content {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 3rem;
+}
+
+.contact-details {
+  background-color: white;
+  border-radius: 12px;
+  padding: 2rem;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.04);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.contact-details:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 6px 30px rgba(0,0,0,0.08);
+}
+
+.contact-details h2 {
+  color: var(--primary-color, #8B7D6B);
+  font-size: 1.8rem;
+  font-weight: 500;
+  margin-bottom: 2rem;
+}
+
+.contact-item {
+  display: flex;
+  align-items: flex-start;
+  margin-bottom: 1.5rem;
+}
+
+.contact-item .icon {
+  margin-right: 1rem;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.contact-item .icon img {
+  width: 24px;
+  height: 24px;
+}
+
+.contact-item .info h3 {
+  font-size: 1.1rem;
+  font-weight: 500;
+  margin-bottom: 0.5rem;
+}
+
+.contact-item .info p {
+  color: #666;
+  line-height: 1.6;
+}
+
+.contact-form {
+  background-color: white;
+  border-radius: 12px;
+  padding: 2rem;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.04);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.contact-form:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 6px 30px rgba(0,0,0,0.08);
+}
+
+.contact-form h2 {
+  color: var(--primary-color, #8B7D6B);
+  font-size: 1.8rem;
+  font-weight: 500;
+  margin-bottom: 2rem;
+}
+
+.elegant-form .form-group {
+  margin-bottom: 1.5rem;
+}
+
+.elegant-form label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-weight: 500;
+}
+
+.elegant-form .form-control {
+  width: 100%;
+  padding: 12px 16px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+}
+
+.elegant-form .form-control:focus {
+  border-color: var(--primary-color, #8B7D6B);
+  box-shadow: 0 0 0 2px rgba(139, 125, 107, 0.2);
+  outline: none;
+}
+
+.elegant-form textarea.form-control {
+  resize: vertical;
+  min-height: 120px;
+}
+
+.cta-button {
+  display: inline-block;
+  background-color: var(--primary-color, #8B7D6B);
+  color: white;
+  border: none;
+  border-radius: 28px;
+  padding: 12px 30px;
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-transform: none;
+  text-decoration: none;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+}
+
+.cta-button:hover {
+  background-color: var(--primary-dark, #7A6D5C);
+  box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+  transform: translateY(-2px);
+}
+
+.cta-button.secondary {
+  background-color: var(--secondary-color, #D1C8BB);
+  color: #333;
+}
+
+.cta-button.secondary:hover {
+  background-color: var(--secondary-dark, #C0B7AA);
+}
+
+.contact-cta {
+  background-color: rgba(245, 245, 245, 0.5);
+  padding: 5rem 2rem;
+  border-top: 1px solid rgba(0,0,0,0.05);
+  text-align: center;
+}
+
+.contact-cta .cta-content {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.contact-cta h2 {
+  color: var(--primary-color, #8B7D6B);
+  font-size: 2.3rem;
+  font-weight: 500;
+  margin-bottom: 1rem;
+}
+
+.contact-cta p {
+  color: #666;
+  font-size: 1.1rem;
+  line-height: 1.7;
+  margin-bottom: 2rem;
+  max-width: 700px;
+  margin: 0 auto 2rem;
+}
+
+/* Responsive aanpassingen */
+@media (max-width: 768px) {
+  .contact-hero h1 {
+    font-size: 2.5rem;
+  }
+  
+  .contact-hero p {
+    font-size: 1.2rem;
+  }
+  
+  .contact-info-content {
+    grid-template-columns: 1fr;
+  }
+  
+  .contact-cta h2 {
+    font-size: 1.8rem;
+  }
+}
+
+.nowrap {
+  white-space: nowrap;
+} 

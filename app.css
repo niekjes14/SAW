@@ -1,0 +1,593 @@
+/* App-specifieke stijlen */
+:root {
+  --primair: #6B4E37; /* Warme, aardse bruintint */
+  --secundair: #E8DFD4; /* Zachte crèmetint voor achtergrond */
+  --accent: #B88C50; /* Warmere accentkleur voor buttons/highlights */
+  --text: #333333; /* Donkergrijs voor hoofdtekst */
+  --light-text: #666666; /* Lichter grijs voor subtekst */
+  --wit: #FFFFFF; /* Wit voor contrast en kaarten */
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background-color: var(--secundair);
+  color: var(--text);
+  line-height: 1.6;
+  margin: 0;
+  padding: 0;
+}
+
+.app-container {
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+.app-header {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  background-color: var(--wit);
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+  z-index: 1000;
+  padding: 1rem;
+}
+
+.app-header .logo img {
+  height: 40px;
+}
+
+.app-navigatie {
+  position: fixed;
+  bottom: 0;
+  width: 100%;
+  display: flex;
+  justify-content: space-around;
+  background-color: var(--wit);
+  box-shadow: 0 -2px 10px rgba(0,0,0,0.1);
+  z-index: 1000;
+}
+
+.nav-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 10px;
+  color: var(--text);
+  text-decoration: none;
+}
+
+.nav-item.active {
+  color: var(--accent);
+}
+
+.nav-item img {
+  width: 24px;
+  height: 24px;
+  margin-bottom: 5px;
+}
+
+.nav-item span {
+  font-size: 12px;
+}
+
+.app-content {
+  margin: 60px 0 70px 0;
+  padding: 1rem;
+}
+
+/* Afbeeldingsnavigatie voor app */
+.image-nav-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1.5rem;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 3rem 5%;
+}
+
+.image-nav-item {
+  position: relative;
+  border-radius: 10px;
+  overflow: hidden;
+  aspect-ratio: 1/1;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+  transition: transform 0.3s;
+}
+
+.image-nav-item:hover {
+  transform: translateY(-5px);
+}
+
+.image-nav-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s;
+}
+
+.image-nav-item:hover img {
+  transform: scale(1.05);
+}
+
+.image-nav-item .label {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  background-color: rgba(107, 78, 55, 0.8);
+  color: white;
+  padding: 1rem;
+  text-align: center;
+  font-weight: 500;
+}
+
+/* App versie van de Over pagina */
+.app-over-profile {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.app-over-profile img {
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-bottom: 1rem;
+  border: 3px solid var(--accent);
+}
+
+.app-over-profile h1 {
+  font-size: 1.8rem;
+}
+
+.app-over-profile .functie {
+  color: var(--light-text);
+  margin-bottom: 1.5rem;
+}
+
+.app-over-content {
+  background-color: var(--wit);
+  border-radius: 10px;
+  padding: 1.5rem;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+}
+
+/* Header stijlen */
+.header {
+  background-color: var(--wit);
+  box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 5%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.logo {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--primair);
+  text-decoration: none;
+}
+
+.nav-links {
+  display: flex;
+  list-style: none;
+}
+
+.nav-links li {
+  margin-left: 2rem;
+}
+
+.nav-links a {
+  color: var(--text);
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.3s;
+}
+
+.nav-links a:hover {
+  color: var(--accent);
+}
+
+.login-btn {
+  background-color: var(--accent);
+  color: var(--wit) !important;
+  padding: 0.6rem 1.2rem;
+  border-radius: 5px;
+  transition: background-color 0.3s;
+}
+
+.login-btn:hover {
+  background-color: #A27B45;
+}
+
+/* Hero sectie */
+.hero {
+  background-color: var(--primair);
+  color: var(--wit);
+  padding: 5rem 0;
+}
+
+.hero-content {
+  display: flex;
+  align-items: center;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 5%;
+  gap: 3rem;
+}
+
+.hero-text {
+  flex: 1;
+}
+
+.hero-text h1 {
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+  color: var(--wit);
+}
+
+.grote-tekst {
+  font-size: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.hero-image {
+  flex: 1;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.hero-image img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* CTA Button */
+.cta-button {
+  display: inline-block;
+  background-color: var(--accent);
+  color: var(--wit);
+  padding: 1rem 2rem;
+  border-radius: 5px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 0.3s;
+  text-align: center;
+  border: none;
+  cursor: pointer;
+  font-size: 1rem;
+}
+
+.cta-button:hover {
+  background-color: #A27B45;
+}
+
+/* Diensten sectie */
+.diensten-overzicht {
+  padding: 5rem 0;
+}
+
+.diensten-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 5%;
+}
+
+.dienst-kaart {
+  background-color: var(--wit);
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.dienst-kaart:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+}
+
+.dienst-afbeelding {
+  height: 200px;
+  overflow: hidden;
+}
+
+.dienst-afbeelding img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s;
+}
+
+.dienst-kaart:hover .dienst-afbeelding img {
+  transform: scale(1.05);
+}
+
+.dienst-kaart h3 {
+  padding: 1.5rem 1.5rem 0.5rem;
+  color: var(--primair);
+}
+
+.dienst-kaart ul {
+  padding: 0 1.5rem 1.5rem;
+  list-style-position: inside;
+}
+
+.dienst-kaart li {
+  margin-bottom: 0.5rem;
+  color: var(--light-text);
+}
+
+.dienst-link {
+  display: block;
+  padding: 1rem 1.5rem;
+  text-align: center;
+  background-color: var(--primair);
+  color: var(--wit);
+  text-decoration: none;
+  font-weight: 500;
+  transition: background-color 0.3s;
+}
+
+.dienst-link:hover {
+  background-color: #8C6A4F;
+}
+
+/* Testimonials */
+.testimonials {
+  padding: 5rem 0;
+  background-color: var(--secundair);
+}
+
+.testimonial-slider {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 5%;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+}
+
+.testimonial {
+  background-color: var(--wit);
+  border-radius: 10px;
+  padding: 2rem;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+}
+
+.quote {
+  margin-bottom: 1.5rem;
+  position: relative;
+}
+
+.quote p {
+  font-style: italic;
+  line-height: 1.8;
+}
+
+.quote::before {
+  content: '"';
+  font-size: 4rem;
+  font-family: Georgia, serif;
+  color: var(--primair);
+  opacity: 0.2;
+  position: absolute;
+  top: -20px;
+  left: -15px;
+}
+
+.client-name {
+  font-weight: 600;
+  color: var(--primair);
+  margin-bottom: 0.2rem;
+}
+
+.client-position {
+  color: var(--light-text);
+  font-size: 0.9rem;
+}
+
+/* Over pagina */
+.over-hero {
+  background-color: var(--primair);
+  color: var(--wit);
+  padding: 6rem 0;
+}
+
+.over-hero-content {
+  display: flex;
+  align-items: center;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 5%;
+  gap: 3rem;
+}
+
+.over-hero h1, 
+.over-hero .subtitel {
+  color: var(--wit);
+}
+
+.over-hero-image {
+  flex: 1;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.over-mij {
+  padding: 5rem 0;
+}
+
+.over-mij-content {
+  display: flex;
+  gap: 3rem;
+  margin: 2rem auto;
+  max-width: 1200px;
+  padding: 0 5%;
+}
+
+.over-mij-image {
+  flex: 1;
+}
+
+.over-mij-image img {
+  border-radius: 10px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+  width: 100%;
+  height: auto;
+}
+
+.over-mij-text {
+  flex: 2;
+}
+
+.over-mij-text h2 {
+  color: var(--primair);
+  margin-bottom: 1.5rem;
+}
+
+.over-mij-text p {
+  margin-bottom: 1.5rem;
+  line-height: 1.8;
+}
+
+/* Footer */
+footer {
+  background-color: var(--primair);
+  color: var(--wit);
+  padding: 4rem 0 2rem;
+}
+
+.footer-content {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3rem;
+  margin-bottom: 3rem;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 5%;
+}
+
+.footer-logo {
+  flex: 1;
+  min-width: 250px;
+}
+
+.footer-logo img {
+  width: 180px;
+  margin-bottom: 1rem;
+}
+
+.footer-links, .footer-contact {
+  flex: 1;
+  min-width: 250px;
+}
+
+.footer-links ul {
+  list-style: none;
+  padding: 0;
+}
+
+.footer-links ul li {
+  margin-bottom: 0.5rem;
+}
+
+.footer-links ul li a {
+  color: var(--wit);
+  text-decoration: none;
+  transition: color 0.3s;
+}
+
+.footer-links ul li a:hover {
+  color: var(--accent);
+}
+
+.social-icons {
+  display: flex;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.social-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  background-color: rgba(255,255,255,0.1);
+  border-radius: 50%;
+  transition: background-color 0.3s;
+}
+
+.social-icon:hover {
+  background-color: var(--accent);
+}
+
+.social-icon img {
+  width: 20px;
+  height: 20px;
+}
+
+.footer-bottom {
+  border-top: 1px solid rgba(255,255,255,0.1);
+  padding-top: 2rem;
+  text-align: center;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem 5% 0;
+}
+
+/* Responsive Styles */
+@media (max-width: 768px) {
+  .navbar {
+    flex-direction: column;
+    padding: 1rem;
+  }
+  
+  .nav-links {
+    margin-top: 1rem;
+    flex-direction: column;
+    width: 100%;
+  }
+  
+  .nav-links li {
+    margin: 0.5rem 0;
+    text-align: center;
+  }
+  
+  .hero-content, 
+  .over-hero-content, 
+  .over-mij-content {
+    flex-direction: column;
+  }
+  
+  .hero-image, 
+  .over-hero-image {
+    order: -1;
+  }
+  
+  .diensten-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .testimonial-slider {
+    grid-template-columns: 1fr;
+  }
+  
+  .footer-content {
+    flex-direction: column;
+    gap: 2rem;
+  }
+} 

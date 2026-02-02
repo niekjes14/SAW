@@ -3,6 +3,7 @@ import { Container, Typography, Button, Box, Grid, Card, CardContent } from '@mu
 import { useNavigate } from 'react-router-dom';
 import { useTheme } from '@mui/material/styles';
 import { Link as RouterLink } from 'react-router-dom';
+import PageHeader from './PageHeader';
 
 const testimonials = [
   {
@@ -28,63 +29,10 @@ const Home = () => {
 
   return (
     <>
-      <Box sx={{ 
-        background: 'linear-gradient(45deg, #f3f4f6 30%, #ffffff 90%)',
-        py: 12 
-      }}>
-        <Container maxWidth="lg">
-          <Grid container spacing={6} alignItems="center">
-            <Grid item xs={12} md={6}>
-              <Typography variant="h1" sx={{ 
-                fontSize: { xs: '2.5rem', md: '3.5rem' },
-                fontWeight: 700,
-                mb: 3
-              }}>
-                Ontdek Je Ware Potentieel
-              </Typography>
-              <Typography variant="h2" sx={{ 
-                fontSize: { xs: '1.5rem', md: '2rem' },
-                fontWeight: 400,
-                mb: 4,
-                color: 'text.secondary'
-              }}>
-                Professionele carrièrecoaching om je te helpen de juiste weg te vinden in je loopbaan
-              </Typography>
-              <Button
-                variant="contained"
-                size="large"
-                component={RouterLink}
-                to="/contact"
-                sx={{
-                  bgcolor: '#8B7D6B',
-                  borderRadius: '28px',
-                  py: 1.5,
-                  px: 4,
-                  fontSize: '1.1rem',
-                  fontWeight: 500,
-                  textTransform: 'none',
-                  '&:hover': {
-                    bgcolor: '#7A6E5D'
-                  }
-                }}
-              >
-                Plan een gesprek
-              </Button>
-            </Grid>
-            <Grid item xs={12} md={6}>
-              <Box component="img" 
-                src="/hero-image.jpg" 
-                alt="Career Coaching"
-                sx={{ 
-                  width: '100%',
-                  borderRadius: 4,
-                  boxShadow: 3
-                }}
-              />
-            </Grid>
-          </Grid>
-        </Container>
-      </Box>
+      <PageHeader 
+        title="Sterk aan het Werk" 
+        subtitle="Ontdek Je Ware Potentieel en vind de juiste weg in je loopbaan" 
+      />
 
       <Container maxWidth="lg" sx={{ py: 8 }}>
         <Typography variant="h3" align="center" sx={{ mb: 6 }}>

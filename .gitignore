@@ -38,3 +38,6 @@ yarn-error.log*
 # Add other specific directories if needed
 # /code/
 # /saw/
+
+# Local Netlify folder
+.netlify

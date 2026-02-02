@@ -33,18 +33,23 @@ service cloud.firestore {
                        )
                   );
 
-      // UPDATE (Self): Allow users to update limited fields on their own profile
-      // Adjust the list based on what users should be able to self-edit
+      // Allow users to update ONLY their own lastLogin field.
       allow update: if request.auth != null
                     && request.auth.uid == userId
-                    && request.resource.data.keys().hasOnly(['fullName', 'lastLogin']); // Example: Only allow these self-edits
+                    // Check that the *only* field being changed is 'lastLogin'
+                    && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['lastLogin'])
+                    // Validate the new lastLogin value is the server timestamp
+                    && request.resource.data.lastLogin == request.time;
 
-      // UPDATE (Coach/Admin): Allow coaches/admins to update only specific fields on any profile
-      // Add 'role' here if coaches should be able to change user roles
+      // Allow coaches/admins to update specific fields (subscription, role, appointments) on any profile,
+      // AS LONG AS they are NOT *only* trying to update lastLogin (that's handled above).
       allow update: if request.auth != null
-                     && exists(/databases/$(database)/documents/SAW_users/$(request.auth.uid)) // Make sure coach profile exists
-                     && get(/databases/$(database)/documents/SAW_users/$(request.auth.uid)).data.role in ['coach', 'admin']
-                     && request.resource.data.keys().hasOnly(['subscription', 'lastLogin', 'role', 'appointments']); // Adjust fields coach can edit
+                    && exists(/databases/$(database)/documents/SAW_users/$(request.auth.uid)) 
+                    && get(/databases/$(database)/documents/SAW_users/$(request.auth.uid)).data.role in ['coach', 'admin']
+                    // Ensure the update includes allowed fields and isn't just lastLogin
+                    && !request.resource.data.diff(resource.data).affectedKeys().hasOnly(['lastLogin']) 
+                    && request.resource.data.diff(resource.data).affectedKeys().hasAny(['subscription', 'subscriptionTier', 'subscriptionExpiry', 'role', 'appointments']);
+                    // Add validation for subscription/role/appointments fields if needed here
 
       // DELETE: Deny deleting user profiles
       allow delete: if false;
@@ -53,11 +58,13 @@ service cloud.firestore {
     // --- Rules for the 'appointments' collection ---
     match /appointments/{appointmentId} {
 
-        // CREATE: Allow any authenticated user to create an appointment request
+        // CREATE: Allow authenticated user to create their own request
         allow create: if request.auth != null
                       && request.resource.data.userId == request.auth.uid
-                      && request.resource.data.status == 'pending'
-                      && request.resource.data.keys().hasAll(['userId', 'userEmail', 'userName', 'appointmentDate', 'appointmentTime', 'appointmentType', 'status', 'requestedAt', 'notes']);
+                      // Allow both original pending status and the new user request status
+                      && request.resource.data.status in ['pending', 'pending_user_request']
+                      // Ensure all required fields for a request are present (no date/time needed initially for user request)
+                      && request.resource.data.keys().hasAll(['userId', 'userEmail', 'userName', 'appointmentType', 'status', 'requestedAt', 'notes']);
 
         // READ: Allow user to read their own appointments OR allow coaches/admins to read any appointment
         allow read: if request.auth != null
@@ -69,16 +76,108 @@ service cloud.firestore {
                            )
                     );
 
-        // UPDATE: Allow ONLY coaches/admins to update appointments, and ONLY the 'status' field.
-        allow update: if request.auth != null
-                      && exists(/databases/$(database)/documents/SAW_users/$(request.auth.uid)) // Make sure coach profile exists
-                      && get(/databases/$(database)/documents/SAW_users/$(request.auth.uid)).data.role in ['coach', 'admin']
-                      && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status'])
-                      && request.resource.data.status in ['confirmed', 'rejected'];
+        // UPDATE: Allow user to update notes on their OWN pending request? (Optional)
+        // allow update: if request.auth != null 
+        //              && request.auth.uid == resource.data.userId
+        //              && resource.data.status == 'pending_user_request'
+        //              && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['notes']);
 
+        // UPDATE: Allow ONLY coaches/admins to update specific fields based on status transition.
+        allow update: if request.auth != null
+                      && exists(/databases/$(database)/documents/SAW_users/$(request.auth.uid)) 
+                      && get(/databases/$(database)/documents/SAW_users/$(request.auth.uid)).data.role in ['coach', 'admin']
+                      && (
+                        // Allow updating status to 'rejected' (from pending or pending_user_request)
+                        ( resource.data.status in ['pending', 'pending_user_request'] 
+                          && request.resource.data.status == 'rejected' 
+                          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status'])
+                        ) 
+                        || 
+                        // Allow updating status to 'confirmed' PLUS adding date/time (from pending or pending_user_request)
+                        ( resource.data.status in ['pending', 'pending_user_request'] 
+                          && request.resource.data.status == 'confirmed'
+                          && request.resource.data.appointmentDate is timestamp // Ensure date is provided
+                          && request.resource.data.appointmentTime is string // Ensure time is provided
+                          && request.resource.data.diff(resource.data).affectedKeys().hasAll(['status', 'appointmentDate', 'appointmentTime']) // Check ONLY these fields are added/changed
+                        )
+                      );
 
         // DELETE: Deny deleting appointments for now
         allow delete: if false;
+    }
+
+    // Helper function to check if user is authenticated
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+    
+    // Helper function to check if user is accessing their own data
+    function isUser(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+    
+    // Helper function to check if user is an admin/coach
+    function isAdmin() {
+      return isAuthenticated() && 
+        exists(/databases/$(database)/documents/users/$(request.auth.uid)) &&
+        get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == "admin";
+    }
+    
+    // Helper function to check if user is a coach
+    function isCoach() {
+      return isAuthenticated() && 
+        exists(/databases/$(database)/documents/SAW_users/$(request.auth.uid)) &&
+        get(/databases/$(database)/documents/SAW_users/$(request.auth.uid)).data.role in ['coach', 'admin'];
+    }
+    
+    // Users collection rules
+    match /users/{userId} {
+      // Users can read their own data, admins can read all user data
+      allow read: if isUser(userId) || isAdmin() || isCoach();
+      
+      // Only admins can create users directly (normal users created via auth)
+      allow create: if isAdmin();
+      
+      // Users can update their profile data, but not subscription details
+      // Admins and coaches can update all user data including subscriptions
+      allow update: if (isUser(userId) && 
+          !("subscriptionTier" in request.resource.data || 
+            "subscriptionExpiry" in request.resource.data)) || 
+          isAdmin() || isCoach();
+      
+      // Only admins can delete users
+      allow delete: if isAdmin();
+    }
+    
+    // Additional collections for premium content
+    match /premiumContent/{document=**} {
+      // Function to check if user has required subscription tier
+      function hasRequiredTier(requiredTier) {
+        let userDoc = get(/databases/$(database)/documents/users/$(request.auth.uid));
+        let userTier = userDoc.data.subscriptionTier;
+        let expiry = userDoc.data.subscriptionExpiry;
+        let now = request.time;
+        
+        // Check if subscription is still valid
+        let isActive = expiry != null && 
+                       timestamp.value(expiry) > now;
+        
+        // Define tier hierarchy
+        let tiers = ["geen", "essential", "gold", "elite", "platinum"];
+        let userTierIndex = tiers.indexOf(userTier);
+        let requiredTierIndex = tiers.indexOf(requiredTier);
+        
+        // User has access if their tier is higher or equal to required tier
+        // and their subscription is still active
+        return isActive && userTierIndex >= requiredTierIndex;
+      }
+      
+      // Allow read if user has the required tier or is admin
+      allow read: if isAdmin() || (isAuthenticated() && 
+        hasRequiredTier(resource.data.requiredTier));
+      
+      // Only admins can write premium content
+      allow write: if isAdmin();
     }
   }
 }

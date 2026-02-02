@@ -18,6 +18,7 @@ import { Email, Phone, LocationOn, AccessTime, Send as SendIcon } from '@mui/ico
 import { useLanguage } from '../contexts/LanguageContext';
 import { translations } from '../translations';
 import { useLocation } from 'react-router-dom';
+import PageHeader from '../components/PageHeader';
 
 interface ContactFormData {
   name: string;
@@ -119,37 +120,10 @@ const Contact = () => {
 
   return (
     <>
-      {/* Header Section */}
-      <Box sx={{ 
-        bgcolor: 'primary.main', 
-        py: { xs: 6, md: 10 }, 
-        mb: { xs: 6, md: 8 }, 
-        color: 'white',
-        backgroundImage: 'linear-gradient(rgba(0,0,0,0.2), rgba(0,0,0,0.2))',
-        backgroundSize: 'cover',
-        backgroundPosition: 'center'
-      }}>
-        <Container maxWidth="lg">
-          <Box sx={{ maxWidth: 800, mx: 'auto', textAlign: 'center' }}>
-            <Typography variant="h1" gutterBottom sx={{ 
-              fontSize: { xs: '2.5rem', md: '3.5rem' },
-              fontWeight: 500,
-              mb: 2
-            }}>
-              {translations[language].contact.title}
-            </Typography>
-            <Typography variant="h2" sx={{ 
-              fontSize: { xs: '1.2rem', md: '1.5rem' },
-              fontWeight: 400,
-              opacity: 0.9,
-              maxWidth: 600,
-              mx: 'auto'
-            }}>
-              {translations[language].contact.subtitle}
-            </Typography>
-          </Box>
-        </Container>
-      </Box>
+      <PageHeader
+        title={translations[language].contact.title}
+        subtitle={translations[language].contact.subtitle}
+      />
 
       <Container maxWidth="lg" sx={{ mb: 8 }}>
         <Grid container spacing={6}>
@@ -317,63 +291,6 @@ const Contact = () => {
           </Grid>
         </Grid>
       </Container>
-
-      {/* Call to Action Section */}
-      <Paper elevation={0} sx={{ 
-        bgcolor: alpha('#F5F5F5', 0.5), 
-        py: { xs: 6, md: 8 }, 
-        borderTop: '1px solid rgba(0,0,0,0.05)' 
-      }}>
-        <Container maxWidth="md" sx={{ textAlign: 'center' }}>
-          <Typography 
-            variant="h2" 
-            gutterBottom 
-            color="primary.main" 
-            sx={{ fontWeight: 500, fontSize: { xs: '1.8rem', md: '2.3rem' } }}
-          >
-            {language === 'nl' 
-              ? 'Liever direct een afspraak maken?' 
-              : 'Prefer to schedule an appointment directly?'}
-          </Typography>
-          <Typography 
-            variant="body1" 
-            sx={{ 
-              mb: 4, 
-              maxWidth: 700, 
-              mx: 'auto',
-              color: 'text.secondary',
-              fontSize: '1.1rem',
-              lineHeight: 1.7
-            }}
-          >
-            {language === 'nl'
-              ? 'Vraag direct jouw eerste gesprek aan waarin we bespreken hoe ik je kan helpen om jouw professionele doelen te bereiken.'
-              : 'Request your first conversation where we discuss how I can help you achieve your professional goals.'}
-          </Typography>
-          <Button 
-            variant="contained" 
-            size="large" 
-            color="secondary"
-            href="/contact#afspraak"
-            sx={{ 
-              borderRadius: '28px',
-              boxShadow: '0 4px 16px rgba(0,0,0,0.1)',
-              py: 1.5,
-              px: 4,
-              fontSize: '1rem',
-              fontWeight: 500,
-              textTransform: 'none',
-              '&:hover': {
-                boxShadow: '0 6px 20px rgba(0,0,0,0.15)'
-              }
-            }}
-          >
-            {language === 'nl' 
-              ? 'Plan jouw eerste gesprek' 
-              : 'Schedule your first conversation'}
-          </Button>
-        </Container>
-      </Paper>
 
       <Snackbar
         open={snackbar.open}

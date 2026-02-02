@@ -12,7 +12,6 @@ import {
 import Grid from './Grid';
 import {
   LinkedIn,
-  Instagram,
 } from '@mui/icons-material';
 import { useLanguage } from '../contexts/LanguageContext';
 import { translations } from '../translations';
@@ -51,6 +50,13 @@ const Footer = () => {
     }
   };
 
+  const serviceLinks = [
+    { key: 'individueleCoaching', path: '/diensten/individuele-coaching' },
+    { key: 'workshops', path: '/diensten/workshops' },
+    { key: 'lesgeven', path: '/diensten/lesgeven' },
+    { key: 'zelfcoaching', path: '/diensten/zelfcoaching' },
+  ];
+
   return (
     <Box component="footer" sx={footerStyle}>
       <Container maxWidth="lg">
@@ -73,15 +79,6 @@ const Footer = () => {
               >
                 <LinkedIn />
               </IconButton>
-              <IconButton
-                component="a"
-                href="https://instagram.com" // Update with actual Instagram link if available
-                target="_blank"
-                rel="noopener noreferrer"
-                sx={iconButtonStyle}
-              >
-                <Instagram />
-              </IconButton>
             </Stack>
           </Grid>
 
@@ -91,7 +88,7 @@ const Footer = () => {
               {language === 'nl' ? 'Navigatie' : 'Navigation'}
             </Typography>
             <Stack spacing={1}>
-              {[ 'home', 'diensten', 'over', 'events', 'tips', 'contact'].map((page) => (
+              {[ 'home', 'diensten', 'events', 'tips', 'over', 'contact'].map((page) => (
                 <Link
                   key={page}
                   component={RouterLink}
@@ -110,12 +107,7 @@ const Footer = () => {
               {t.navigation.diensten} {/* Use translation for Services title */}
             </Typography>
             <Stack spacing={1}>
-              {[
-                { key: 'individueleCoaching', path: '/diensten/individuele-coaching' },
-                { key: 'workshops', path: '/diensten/workshops' },
-                { key: 'groepstrainingen', path: '/diensten/groepstrainingen' },
-                { key: 'lesgeven', path: '/diensten/lesgeven' },
-              ].map((service) => (
+              {serviceLinks.map((service) => (
                 <Link
                   key={service.key}
                   component={RouterLink}

@@ -20,6 +20,7 @@ import SendIcon from '@mui/icons-material/Send';
 import { useLanguage } from '../contexts/LanguageContext';
 import { translations } from '../translations';
 import { useLocation } from 'react-router-dom';
+import PageHeader from './PageHeader';
 
 const Contact = () => {
   const { language } = useLanguage();
@@ -135,24 +136,11 @@ const Contact = () => {
 
   return (
     <Box sx={{ backgroundColor: 'background.default' }}>
-      {/* Hero Banner */}
-      <Box 
-        sx={{ 
-          bgcolor: 'primary.main', 
-          color: 'white', 
-          py: 8, 
-          mb: 6
-        }}
-      >
-        <Container maxWidth="lg">
-          <Typography variant="h2" component="h1" gutterBottom align="left">
-            {translations[language].contact.title}
-          </Typography>
-          <Typography variant="h5" component="p" align="left" sx={{ maxWidth: 600 }}>
-            {translations[language].contact.subtitle}
-          </Typography>
-        </Container>
-      </Box>
+      {/* Replaced Hero Banner Box with PageHeader */}
+      <PageHeader 
+        title={translations[language].contact.title} 
+        subtitle={translations[language].contact.subtitle} 
+      />
 
       {/* Contact Content */}
       <Container maxWidth="lg" sx={{ mb: 8 }}>

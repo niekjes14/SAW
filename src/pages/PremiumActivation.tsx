@@ -47,7 +47,7 @@ const PremiumActivation = () => {
     if (alreadyPremium) {
       // If already premium, redirect to premium dashboard after a short delay
       const timer = setTimeout(() => {
-        navigate('/premium');
+        navigate('/mijn-content');
       }, 2000);
       return () => clearTimeout(timer);
     }
@@ -140,14 +140,16 @@ const PremiumActivation = () => {
           </Typography>
           
           <List>
-            {premiumPackage.features.map((feature, index) => (
-              <ListItem key={index} sx={{ py: 1 }}>
-                <ListItemIcon>
-                  <StarIcon color="secondary" />
-                </ListItemIcon>
-                <ListItemText primary={feature} />
-              </ListItem>
-            ))}
+            {premiumPackage.features && Array.isArray(premiumPackage.features) ? 
+              premiumPackage.features.map((feature, index) => (
+                <ListItem key={index} sx={{ py: 1 }}>
+                  <ListItemIcon>
+                    <StarIcon color="secondary" />
+                  </ListItemIcon>
+                  <ListItemText primary={feature || ''} />
+                </ListItem>
+              )) : null
+            }
           </List>
           
           <Divider sx={{ my: 3 }} />

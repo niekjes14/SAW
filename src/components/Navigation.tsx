@@ -18,7 +18,10 @@ import {
   ClickAwayListener,
   Tooltip,
   Avatar,
-  Divider
+  Divider,
+  ListItemIcon,
+  ListItemText,
+  Chip
 } from '@mui/material';
 import MenuIcon from '@mui/icons-material/Menu';
 import StarIcon from '@mui/icons-material/Star';
@@ -26,35 +29,49 @@ import KeyboardArrowDownIcon from '@mui/icons-material/KeyboardArrowDown';
 import LanguageIcon from '@mui/icons-material/Language';
 import LogoutIcon from '@mui/icons-material/Logout';
 import AccountCircleIcon from '@mui/icons-material/AccountCircle';
+import LibraryBooksIcon from '@mui/icons-material/LibraryBooks';
+import PersonAddIcon from '@mui/icons-material/PersonAdd';
+import LoginIcon from '@mui/icons-material/Login';
+import WorkspacePremiumIcon from '@mui/icons-material/WorkspacePremium';
 import { useAuth } from '../contexts/AuthContext';
 import { useLanguage } from '../contexts/LanguageContext';
-import { translations } from '../translations';
+import { translations, Navigation as NavigationTranslations } from '../translations';
 
 const pages = [
   { name: 'home', path: '/' },
   { name: 'diensten', path: '/diensten' },
-  { name: 'over', path: '/over' },
   { name: 'events', path: '/events' },
   { name: 'tips', path: '/tips' },
+  { name: 'over', path: '/over' },
   { name: 'contact', path: '/contact' }
 ];
 
-const diensten = [
+const serviceLinks = [
   { name: 'individueleCoaching', path: '/diensten/individuele-coaching' },
+  { name: 'zelfcoaching', path: '/diensten/zelfcoaching' },
   { name: 'workshops', path: '/diensten/workshops' },
-  { name: 'groepstrainingen', path: '/diensten/groepstrainingen' },
-  { name: 'lesgeven', path: '/diensten/lesgeven' }
+  { name: 'lesgeven', path: '/diensten/lesgeven' },
 ];
 
-const Navigation = () => {
+const overLinks = [
+  { name: 'overMij', path: '/over' },
+  { name: 'waaromik', path: '/waarom-ik' },
+];
+
+const NavigationComponent = () => {
   const [anchorElNav, setAnchorElNav] = useState<null | HTMLElement>(null);
   const [openServicesMenu, setOpenServicesMenu] = useState(false);
   const [servicesAnchorEl, setServicesAnchorEl] = useState<null | HTMLElement>(null);
+  const [openOverMenu, setOpenOverMenu] = useState(false);
+  const [overAnchorEl, setOverAnchorEl] = useState<null | HTMLElement>(null);
+  const [anchorElUser, setAnchorElUser] = useState<null | HTMLElement>(null);
+  const [anchorElLang, setAnchorElLang] = useState<null | HTMLElement>(null);
   const location = useLocation();
   const navigate = useNavigate();
   const theme = useTheme();
   const { isPremiumUser, currentUser, logout } = useAuth();
   const { language, setLanguage } = useLanguage();
+  const tNav = translations[language].navigation as NavigationTranslations;
 
   const handleOpenNavMenu = (event: React.MouseEvent<HTMLElement>) => {
     setAnchorElNav(event.currentTarget);
@@ -74,12 +91,30 @@ const Navigation = () => {
         if (!servicesAnchorEl?.querySelector(':hover')) {
              setOpenServicesMenu(false);
         }
-    }, 100);
+    }, 150);
   };
 
   const handleServicesMenuClose = () => {
     setOpenServicesMenu(false);
     setServicesAnchorEl(null);
+  };
+
+  const handleOverMouseEnter = (event: React.MouseEvent<HTMLElement>) => {
+    setOverAnchorEl(event.currentTarget);
+    setOpenOverMenu(true);
+  };
+
+  const handleOverMouseLeave = () => {
+    setTimeout(() => {
+        if (!overAnchorEl?.querySelector(':hover')) {
+             setOpenOverMenu(false);
+        }
+    }, 150);
+  };
+
+  const handleOverMenuClose = () => {
+    setOpenOverMenu(false);
+    setOverAnchorEl(null);
   };
 
   const handleLanguageChange = (lang: 'nl' | 'en') => {
@@ -102,8 +137,11 @@ const Navigation = () => {
     if (path === '/') {
       return location.pathname === '/';
     }
-    if (path === '/diensten') {
-       return location.pathname.startsWith('/diensten');
+    if (path === '/diensten' && location.pathname.startsWith('/diensten')) {
+       return true;
+    }
+    if (path === '/over' && (location.pathname === '/over' || location.pathname === '/waarom-ik')) {
+       return true;
     }
     return location.pathname === path;
   };
@@ -116,11 +154,15 @@ const Navigation = () => {
     px: 2,
     my: 0.5,
     borderRadius: 1,
-    borderLeft: isActivePath(path) ? '3px solid' : '3px solid transparent',
-    borderColor: isActivePath(path) ? theme.palette.primary.main : 'transparent',
-    backgroundColor: isActivePath(path) ? theme.palette.action.hover : 'transparent',
+    borderLeft: '3px solid transparent',
+    borderColor: 'transparent',
+    backgroundColor: 'transparent',
+    color: 'inherit',
+    fontWeight: 'inherit',
     '&.Mui-selected': {
-      backgroundColor: theme.palette.action.selected,
+      borderLeft: '3px solid',
+      borderColor: theme.palette.primary.main,
+      backgroundColor: 'transparent',
       fontWeight: 600,
       color: theme.palette.primary.main,
       '&:hover': {
@@ -149,6 +191,146 @@ const Navigation = () => {
     }
   });
 
+  // Renamed for clarity: Renders only DESKTOP user elements
+  const renderDesktopUserMenu = () => {
+    // --- Logged Out State (Desktop) ---
+    if (!isLoggedIn) {
+      return (
+          <Button 
+            variant="contained" 
+            color="primary"
+            component={RouterLink} 
+            to="/login" 
+            startIcon={<LoginIcon />}
+            sx={{ 
+              borderRadius: 2,
+              fontWeight: 500,
+              py: 0.7,
+              textTransform: 'none',
+            }}
+          >
+            {language === 'nl' ? 'Inloggen' : 'Login'}
+          </Button>
+      );
+    }
+
+    // --- Logged In State (Desktop) ---
+    return (
+      <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5 }}>
+        <Button component={RouterLink} to="/afspraak" size="small" sx={{ color: 'text.secondary' }}>
+          {language === 'nl' ? 'Mijn Portaal' : 'My Portal'}
+        </Button>
+        <Button component={RouterLink} to="/mijn-content" size="small" sx={{ color: 'text.secondary' }}>
+          {language === 'nl' ? 'Mijn Content' : 'My Content'}
+        </Button>
+        {hasPremium && (
+          <Chip
+            icon={<StarIcon sx={{ color: 'white !important' }} />}
+            label={language === 'nl' ? "Premium" : "Premium"}
+            color="secondary"
+            size="small"
+            sx={{ mr: 0.5 }}
+          />
+        )}
+         <Tooltip title={language === 'nl' ? `Account (${currentUser.displayName || currentUser.email || 'Gebruiker'})` : `Account (${currentUser.displayName || currentUser.email || 'User'})`}>
+            <IconButton
+                component={RouterLink}
+                to="/afspraak"
+                sx={{ p: 0 }}
+            >
+                 {/* Avatar logic remains the same */}
+                 {currentUser?.photoURL ? (
+                     <Avatar 
+                         src={currentUser.photoURL} 
+                         alt={currentUser.displayName || 'User'} 
+                         sx={{ width: 32, height: 32, bgcolor: hasPremium ? 'secondary.main' : 'primary.main', border: hasPremium ? '2px solid' : 'none', borderColor: 'secondary.main' }} 
+                     />
+                 ) : (
+                     <Avatar sx={{ width: 32, height: 32, bgcolor: hasPremium ? 'secondary.main' : 'primary.main', border: hasPremium ? '2px solid' : 'none', borderColor: 'secondary.main' }}>
+                         {currentUser?.displayName?.charAt(0) || currentUser?.email?.charAt(0) || 'U'}
+                     </Avatar>
+                 )}
+            </IconButton>
+        </Tooltip>
+        <Tooltip title={language === 'nl' ? 'Uitloggen' : 'Logout'}>
+          <IconButton 
+            onClick={handleLogout}
+            size="small"
+            sx={{ 
+              color: 'text.secondary', 
+              '&:hover': { bgcolor: 'action.hover' } 
+            }}
+          >
+            <LogoutIcon fontSize="small"/>
+          </IconButton>
+        </Tooltip>
+      </Box>
+    );
+  };
+
+  // Language switcher menu
+  const renderLanguageMenu = () => {
+    return (
+      <Box sx={{ display: 'flex', alignItems: 'center' }}>
+        <Tooltip title={language === 'nl' ? 'Switch to English' : 'Wissel naar Nederlands'}>
+          <Button
+            onClick={() => handleLanguageChange(language === 'nl' ? 'en' : 'nl')}
+            size="small"
+            aria-label={language === 'nl' ? 'Switch to English' : 'Wissel naar Nederlands'}
+            sx={{ 
+              minWidth: '45px',
+              borderRadius: 2, 
+              px: 1.5, 
+              py: 0.6,
+              fontWeight: 'bold',
+              fontSize: '0.8rem',
+              color: 'text.secondary',
+              border: '1px solid',
+              borderColor: 'divider',
+              '&:hover': {
+                bgcolor: 'action.hover',
+                borderColor: 'action.disabled'
+              }
+            }}
+          >
+            {language === 'nl' ? 'EN' : 'NL'}
+          </Button>
+        </Tooltip>
+      </Box>
+    );
+  };
+
+  const renderOverMenu = () => (
+    <Paper 
+      elevation={3}
+      sx={{ 
+        mt: 1,
+        borderRadius: 2,
+        overflow: 'hidden',
+        boxShadow: theme.shadows[3]
+      }}
+    >
+      <ClickAwayListener onClickAway={handleOverMenuClose}>
+        <MenuList autoFocusItem={openOverMenu} id="over-menu-popper" onMouseLeave={handleOverMouseLeave}> 
+          {overLinks.map((link) => (
+            <MenuItem
+              key={link.path}
+              component={RouterLink}
+              to={link.path}
+              onClick={handleOverMenuClose}
+              sx={{
+                ...menuItemStyle(link.path),
+              }}
+              selected={location.pathname === link.path}
+            >
+              {tNav[link.name]} 
+            </MenuItem>
+          ))}
+        </MenuList>
+      </ClickAwayListener>
+    </Paper>
+  );
+
   return (
     <AppBar
       position="sticky"
@@ -157,266 +339,400 @@ const Navigation = () => {
         bgcolor: 'background.paper',
         borderBottom: '1px solid',
         borderColor: 'divider',
-        height: '70px'
+        height: '80px'
       }}
     >
-      <Container maxWidth="xl">
+      <Container maxWidth="xl" sx={{ pl: { md: 0 } }}>
         <Toolbar
           disableGutters
           sx={{
             display: 'flex',
             justifyContent: 'space-between',
             alignItems: 'center',
-            minHeight: '70px',
-            height: '70px'
+            minHeight: '80px',
+            height: '80px',
+            px: { xs: 2, md: 2 }
           }}
         >
-          <Box sx={{ display: { xs: 'none', md: 'flex' }, alignItems: 'center' }}>
+          <Box sx={{ display: { xs: 'none', md: 'flex' }, alignItems: 'center', width: '220px', ml: 0.25 }}>
             <RouterLink to="/">
               <img
                 src="/logo_sterkaanhetwerk.jpg"
                 alt="Sterk aan het Werk Logo"
                 style={{ 
-                    height: '100px',
+                    height: '120px',
                     width: 'auto',
                     display: 'block',
-                    marginTop: '10px'
+                    marginTop: '15px',
+                    borderRadius: '0 0 12px 12px',
+                    boxShadow: '0 4px 12px rgba(0,0,0,0.05)'
                  }}
               />
             </RouterLink>
           </Box>
 
-          <Box sx={{ flexGrow: 1, display: { xs: 'none', md: 'flex' }, justifyContent: 'center' }}>
-            {pages.map((item) => (
-              item.name === 'diensten' ? (
-                <Box 
-                  key={item.path} 
-                  onMouseLeave={handleServicesMouseLeave}
-                  sx={{ position: 'relative' }}
-                >
+          {/* Box for Central Navigation Links */}
+          <Box sx={{ 
+            flexGrow: 1, 
+            display: { xs: 'none', md: 'flex' }, 
+            justifyContent: 'center',
+            gap: 3.5,
+          }}>
+            {pages.map((item) => {
+              if (item.name === 'contact') {
+                return (
                   <Button
-                    onClick={handleServicesMouseEnter}
-                    onMouseEnter={handleServicesMouseEnter}
-                    aria-owns={openServicesMenu ? 'services-menu-popper' : undefined}
-                    aria-haspopup="true"
+                    key={item.path}
+                    component={RouterLink}
+                    to={item.path}
                     sx={navButtonStyle(item.path)}
-                    endIcon={<KeyboardArrowDownIcon sx={{ fontSize: '1rem' }} />}
                   >
-                    {translations[language].navigation[item.name]}
+                    {tNav[item.name]}
                   </Button>
-                  <Popper
-                    id="services-menu-popper"
-                    open={openServicesMenu}
-                    anchorEl={servicesAnchorEl}
-                    role={undefined}
-                    placement="bottom-start"
-                    transition
-                    disablePortal
-                    sx={{ zIndex: 1100 }}
+                );
+              }
+              if (item.name === 'diensten') {
+                return (
+                  <Box 
+                    key={item.path} 
+                    onMouseLeave={handleServicesMouseLeave}
+                    sx={{ position: 'relative' }}
                   >
-                    {({ TransitionProps, placement }) => (
-                      <Grow
-                        {...TransitionProps}
-                        style={{
-                          transformOrigin: placement === 'bottom-start' ? 'left top' : 'left bottom',
-                        }}
-                      >
-                        <Paper sx={{ boxShadow: 3, borderRadius: 1, mt: 0.5 }} >
-                          <ClickAwayListener onClickAway={handleServicesMenuClose}>
-                            <MenuList autoFocusItem={openServicesMenu} onMouseLeave={handleServicesMouseLeave} >
-                              {diensten.map((dienst) => (
-                                <MenuItem
-                                  key={dienst.path}
-                                  component={RouterLink}
-                                  to={dienst.path}
-                                  selected={isActivePath(dienst.path)}
-                                  onClick={handleServicesMenuClose}
-                                  sx={menuItemStyle(dienst.path)}
-                                >
-                                  {translations[language].services[dienst.name]}
-                                </MenuItem>
-                              ))}
-                            </MenuList>
-                          </ClickAwayListener>
-                        </Paper>
-                      </Grow>
-                    )}
-                  </Popper>
-                </Box>
-              ) : (
+                    <Button
+                      component={RouterLink}
+                      to="/diensten"
+                      onClick={handleServicesMenuClose}
+                      onMouseEnter={handleServicesMouseEnter}
+                      aria-owns={openServicesMenu ? 'services-menu-popper' : undefined}
+                      aria-haspopup="true"
+                      sx={{
+                        ...navButtonStyle('/diensten'),
+                        display: 'flex',
+                        alignItems: 'center'
+                      }}
+                    >
+                      {tNav[item.name]}
+                      <KeyboardArrowDownIcon sx={{ ml: 0.5, fontSize: '1.2rem' }} />
+                    </Button>
+                    <Popper
+                      open={openServicesMenu}
+                      anchorEl={servicesAnchorEl}
+                      placement="bottom-start"
+                      transition
+                      disablePortal
+                      sx={{ zIndex: theme.zIndex.appBar + 1 }}
+                      onMouseLeave={handleServicesMouseLeave}
+                    >
+                      {({ TransitionProps }) => (
+                        <Grow {...TransitionProps}>
+                          <Paper 
+                            elevation={3}
+                            sx={{ 
+                              mt: 1,
+                              borderRadius: 2,
+                              overflow: 'hidden',
+                              boxShadow: theme.shadows[3]
+                            }}
+                          >
+                            <ClickAwayListener onClickAway={handleServicesMenuClose}>
+                              <MenuList autoFocusItem={openServicesMenu} id="services-menu-popper">
+                                {serviceLinks.map((dienst) => (
+                                  <MenuItem
+                                    key={dienst.path}
+                                    component={RouterLink}
+                                    to={dienst.path}
+                                    onClick={handleServicesMenuClose}
+                                    sx={menuItemStyle(dienst.path)}
+                                    selected={location.pathname === dienst.path}
+                                  >
+                                    {translations[language].services[dienst.name]}
+                                  </MenuItem>
+                                ))}
+                              </MenuList>
+                            </ClickAwayListener>
+                          </Paper>
+                        </Grow>
+                      )}
+                    </Popper>
+                  </Box>
+                );
+              }
+              if (item.name === 'over') {
+                 return (
+                  <Box 
+                    key={item.path} 
+                    onMouseLeave={handleOverMouseLeave}
+                    sx={{ position: 'relative' }}
+                  >
+                    <Button
+                      component={RouterLink}
+                      to="/over"
+                      onClick={handleOverMenuClose}
+                      onMouseEnter={handleOverMouseEnter}
+                      aria-owns={openOverMenu ? 'over-menu-popper' : undefined}
+                      aria-haspopup="true"
+                      sx={{
+                        ...navButtonStyle('/over'),
+                        display: 'flex',
+                        alignItems: 'center'
+                      }}
+                    >
+                      {tNav[item.name]}
+                      <KeyboardArrowDownIcon sx={{ ml: 0.5, fontSize: '1.2rem' }} />
+                    </Button>
+                    <Popper
+                      open={openOverMenu}
+                      anchorEl={overAnchorEl}
+                      placement="bottom-start"
+                      transition
+                      disablePortal
+                      sx={{ zIndex: theme.zIndex.appBar + 1 }}
+                      onMouseLeave={handleOverMouseLeave}
+                    >
+                       {({ TransitionProps }) => (
+                         <Grow {...TransitionProps}>
+                          {renderOverMenu()}
+                        </Grow>
+                      )}
+                    </Popper>
+                  </Box>
+                );
+              }
+              return (
                 <Button
                   key={item.path}
                   component={RouterLink}
                   to={item.path}
-                  onClick={handleCloseNavMenu}
                   sx={navButtonStyle(item.path)}
                 >
-                  {translations[language].navigation[item.name]}
+                  {tNav[item.name]}
                 </Button>
-              )
-            ))}
+              );
+            })}
           </Box>
 
-          <Box sx={{ display: 'flex', alignItems: 'center', gap: { xs: 0.5, md: 1 } }}>
-            <Tooltip title={language === 'nl' ? 'Switch to English' : 'Wissel naar Nederlands'}>
-                <Button
-                  onClick={() => handleLanguageChange(language === 'nl' ? 'en' : 'nl')}
-                  size="small"
-                  variant='outlined'
-                  sx={{ 
-                      minWidth: 'auto', 
-                      px: 1,
-                      color: 'text.secondary',
-                      borderColor: 'divider',
-                      display: { xs: 'none', md: 'inline-flex' }
-                  }}
-                >
-                  <LanguageIcon fontSize="small" sx={{ mr: 0.5 }} />
-                  <Typography variant="caption" sx={{ fontWeight: 500, display: 'inline' }}>
-                      {language === 'nl' ? 'EN' : 'NL'}
-                   </Typography>
-                </Button>
-              </Tooltip>
+          {/* Container for right-aligned buttons */}
+          <Box sx={{ 
+            display: { xs: 'none', md: 'flex' }, 
+            alignItems: 'center',
+            gap: 1.5,
+          }}>
+            {renderDesktopUserMenu()}
+            {renderLanguageMenu()}
+          </Box>
 
-             <Box sx={{ display: { xs: 'none', md: 'flex' }, alignItems: 'center', gap: 1 }}>
-               {isLoggedIn ? (
-                 <>
-                     <Button
-                       component={RouterLink}
-                       to="/afspraak"
-                       variant="outlined"
-                       size="small"
-                       startIcon={<AccountCircleIcon />}
-                       sx={{ 
-                           textTransform:'none', 
-                           fontWeight: 500,
-                           borderRadius: '8px' 
-                        }}
-                     >
-                       Mijn Portaal
-                     </Button>
-                     <Tooltip title={translations[language].navigation.logout}>
-                       <IconButton 
-                         onClick={handleLogout}
-                         color="primary"
-                         size="small"
-                         sx={{ 
-                             border: '1px solid', 
-                             borderColor: 'divider',
-                             borderRadius: '8px'
-                          }}
-                        >
-                         <LogoutIcon fontSize="small" />
-                       </IconButton>
-                     </Tooltip>
-                 </>
-               ) : (
-                   <Button
-                     component={RouterLink}
-                     to="/login"
-                     variant="contained"
-                     size="small"
-                     sx={{
-                       textTransform: 'none',
-                       fontWeight: 500,
-                       borderRadius: '8px' 
-                     }}
-                   >
-                     {translations[language].navigation.login}
-                   </Button>
-               )}
-             </Box>
+          {/* --- Mobile View Container (Now a direct child of Toolbar) --- */}
+          <Box sx={{ 
+            display: { xs: 'flex', md: 'none' }, 
+            alignItems: 'center', 
+            width: '100%' 
+          }}>
+            {/* Left Item: Menu Icon */}
+              <IconButton
+                size="large"
+                aria-label="navigation menu"
+                aria-controls="menu-appbar"
+                aria-haspopup="true"
+                onClick={handleOpenNavMenu}
+                 color="inherit" // Explicitly set color
+                 sx={{ mr: 1 }} // Add some margin if needed
+              >
+                <MenuIcon />
+              </IconButton>
+              
+               {/* Optional: Add Logo for Mobile if desired */}
+               {/* <Box sx={{ flexGrow: 1, textAlign: 'center' }}>
+                 <RouterLink to="/">
+                   <img src="/logo_small.png" alt="Logo" style={{ height: 40 }} />
+                 </RouterLink>
+               </Box> */}
+               <Box sx={{ flexGrow: 1 }} /> {/* Pushes right items */}
 
-            <Box sx={{ display: { xs: 'flex', md: 'none' }, alignItems: 'center' }}>
-               <Tooltip title={language === 'nl' ? 'Switch to English' : 'Wissel naar Nederlands'}>
-                 <IconButton
-                    onClick={() => handleLanguageChange(language === 'nl' ? 'en' : 'nl')}
-                    color="inherit"
-                    size="small"
-                    sx={{ mr: 0.5 }}
-                 >
-                   <LanguageIcon fontSize="small" />
-                 </IconButton>
-               </Tooltip>
-                <IconButton
-                  size="large"
-                  aria-label="navigation menu"
-                  aria-controls="menu-appbar"
-                  aria-haspopup="true"
-                  onClick={handleOpenNavMenu}
-                  color="inherit"
-                >
-                  <MenuIcon />
-                </IconButton>
-                <Menu
-                  id="menu-appbar"
-                  anchorEl={anchorElNav}
-                  anchorOrigin={{
-                    vertical: 'bottom',
-                    horizontal: 'right',
-                  }}
-                  keepMounted
-                  transformOrigin={{
-                    vertical: 'top',
-                    horizontal: 'right',
-                  }}
-                  open={Boolean(anchorElNav)}
-                  onClose={handleCloseNavMenu}
-                  sx={{ display: { xs: 'block', md: 'none' } }}
-                  PaperProps={{ sx: { width: '250px' } }}
-                >
-                  {pages.map((item) => (
+              {/* Right Items Group: Language + Login/Portal Icons */}
+               <Box sx={{ display: 'flex', alignItems: 'center', gap: { xs: 0.5, sm: 1 } }}> {/* Adjusted gap */}
+                {renderLanguageMenu()}
+              
+                 {/* Conditional User Icons for Mobile Top Bar */} 
+                {!isLoggedIn ? (
+                  // Logged Out: Show Login Icon
+                  <Tooltip title={language === 'nl' ? 'Inloggen' : 'Login'}>
+                    <IconButton component={RouterLink} to="/login" color="inherit" size="small">
+                      <LoginIcon />
+                    </IconButton>
+                  </Tooltip>
+                ) : (
+                  // Logged In: Show Portal, Content, Avatar, Logout Icons
+                  <>
+                    <Tooltip title={language === 'nl' ? 'Mijn Content' : 'My Content'}>
+                      <IconButton component={RouterLink} to="/mijn-content" color="inherit" size="small">
+                        <WorkspacePremiumIcon fontSize="small"/>
+                      </IconButton>
+                    </Tooltip>
+                    <Tooltip title={language === 'nl' ? 'Mijn Portaal' : 'My Portal'}>
+                      <IconButton component={RouterLink} to="/afspraak" color="inherit" size="small">
+                        <LibraryBooksIcon fontSize="small"/>
+                      </IconButton>
+                    </Tooltip>
+                    <Tooltip title={language === 'nl' ? `Account (${currentUser.displayName || currentUser.email || 'Gebruiker'})` : `Account (${currentUser.displayName || currentUser.email || 'User'})`}>
+                      <IconButton component={RouterLink} to="/afspraak" sx={{ p: 0 }} size="small">
+                         {/* Avatar Logic */} 
+                         {currentUser?.photoURL ? (
+                             <Avatar src={currentUser.photoURL} alt={currentUser.displayName || 'User'} sx={{ width: 28, height: 28, bgcolor: hasPremium ? 'secondary.main' : 'primary.main', border: hasPremium ? '2px solid' : 'none', borderColor: 'secondary.main' }} />
+                         ) : (
+                             <Avatar sx={{ width: 28, height: 28, bgcolor: hasPremium ? 'secondary.main' : 'primary.main', border: hasPremium ? '2px solid' : 'none', borderColor: 'secondary.main' }}>
+                                 {currentUser?.displayName?.charAt(0) || currentUser?.email?.charAt(0) || 'U'}
+                             </Avatar>
+                         )}
+                      </IconButton>
+                    </Tooltip>
+                    <Tooltip title={language === 'nl' ? 'Uitloggen' : 'Logout'}>
+                      <IconButton onClick={handleLogout} size="small" color="inherit">
+                        <LogoutIcon fontSize="small"/>
+                      </IconButton>
+                    </Tooltip>
+                  </>
+                )}
+              </Box>
+
+              {/* Mobile Menu Definition (Remains the same, triggered by MenuIcon) */}
+              <Menu
+                id="menu-appbar"
+                anchorEl={anchorElNav}
+                anchorOrigin={{
+                  vertical: 'bottom',
+                  horizontal: 'left', // Adjusted anchor to align with left icon
+                }}
+                keepMounted
+                transformOrigin={{
+                  vertical: 'top',
+                  horizontal: 'left', // Adjusted transform origin
+                }}
+                open={Boolean(anchorElNav)}
+                onClose={handleCloseNavMenu}
+                sx={{
+                  display: { xs: 'block', md: 'none' },
+                  '& .MuiPaper-root': {
+                    width: '100%', 
+                    maxWidth: 300, 
+                    mt: 1.5, 
+                    boxShadow: theme.shadows[3]
+                  }
+                }}
+              >
+                {pages.map((item) => {
+                   if (item.name === 'diensten') {
+                     return (
+                       <Box key={item.name}>
+                         <MenuItem 
+                           component={RouterLink}
+                           to={item.path}
+                           onClick={handleCloseNavMenu} 
+                           sx={menuItemStyle(item.path)}
+                           selected={isActivePath(item.path) && !serviceLinks.some(sl => location.pathname === sl.path)}
+                         >
+                           {tNav[item.name]}
+                         </MenuItem>
+                         <Box sx={{ pl: 2 }}>
+                           {serviceLinks.map((dienst) => (
+                             <MenuItem
+                               key={dienst.path}
+                               component={RouterLink}
+                               to={dienst.path}
+                               onClick={handleCloseNavMenu}
+                               sx={menuItemStyle(dienst.path)}
+                               selected={location.pathname === dienst.path}
+                             >
+                               {translations[language].services[dienst.name]}
+                             </MenuItem>
+                           ))}
+                         </Box>
+                       </Box>
+                     );
+                   }
+                   if (item.name === 'over') {
+                     return (
+                       <Box key={item.name}>
+                         {/* Main "Over" item */}
+                         <MenuItem 
+                           component={RouterLink}
+                           to={item.path} // Link to /over
+                           onClick={handleCloseNavMenu} 
+                           sx={menuItemStyle(item.path)}
+                           // Selected ONLY if on /over, not its sub-pages
+                           selected={location.pathname === item.path} 
+                         >
+                           {tNav[item.name]}
+                         </MenuItem>
+                         {/* Sub-items indented */}
+                         <Box sx={{ pl: 2 }}> 
+                           {overLinks.map((link) => (
+                             <MenuItem
+                               key={link.path}
+                               component={RouterLink}
+                               to={link.path}
+                               onClick={handleCloseNavMenu}
+                               sx={{
+                                 ...menuItemStyle(link.path),
+                               }}
+                               selected={location.pathname === link.path}
+                             >
+                               {tNav[link.name]}
+                             </MenuItem>
+                           ))}
+                         </Box>
+                       </Box>
+                     );
+                   }
+                   return (
                     <MenuItem 
-                       key={item.path} 
-                       component={RouterLink} 
-                       to={item.path} 
-                       onClick={handleCloseNavMenu}
-                       selected={isActivePath(item.path)}
-                       sx={menuItemStyle(item.path)}
+                      key={item.path} 
+                      component={RouterLink}
+                      to={item.path}
+                      onClick={handleCloseNavMenu} 
+                      sx={menuItemStyle(item.path)}
+                      selected={isActivePath(item.path)}
                     >
-                       {translations[language].navigation[item.name]}
+                      {tNav[item.name]}
                     </MenuItem>
-                  ))}
-                  <Divider sx={{ my: 1 }} />
-                  {isLoggedIn ? (
-                    <Box sx={{ px: 2, py: 1 }}>
-                      <Button
-                        component={RouterLink}
-                        to="/afspraak"
-                        variant="outlined"
-                        size="small"
-                        fullWidth
-                        startIcon={<AccountCircleIcon />}
-                        onClick={handleCloseNavMenu}
-                        sx={{ mb: 1, textTransform:'none' }}
-                      >
-                        Mijn Portaal
-                      </Button>
-                      <Button
-                         onClick={() => { handleLogout(); handleCloseNavMenu(); }}
-                         variant="contained"
-                         color="primary"
-                         size="small"
-                         fullWidth
-                         startIcon={<LogoutIcon />}
-                         sx={{ textTransform:'none' }}
-                      >
-                        {translations[language].navigation.logout}
-                      </Button>
+                  );
+                })}
+                <Divider sx={{ my: 1 }} />
+                
+                {/* Display specific user actions in mobile menu */}
+                {!isLoggedIn ? (
+                    // Login/Register prompt
+                    <MenuItem component={RouterLink} to="/login" onClick={handleCloseNavMenu} sx={menuItemStyle('/login')}>
+                        <ListItemIcon><LoginIcon fontSize="small" /></ListItemIcon>
+                        <ListItemText>{language === 'nl' ? 'Inloggen / Registreren' : 'Login / Register'}</ListItemText> 
+                    </MenuItem>
+                 ) : (
+                    // Logged-in specific menu items
+                    <Box>
+                         {/* Keep Profile Link */}
+                         <MenuItem component={RouterLink} to="/profiel" onClick={handleCloseNavMenu} sx={menuItemStyle('/profiel')}>
+                            <ListItemIcon><AccountCircleIcon fontSize="small" /></ListItemIcon>
+                            <ListItemText>{language === 'nl' ? 'Mijn Profiel' : 'My Profile'}</ListItemText>
+                        </MenuItem>
+                        {/* REMOVED Mijn Portaal and Mijn Content - Now Icons in Top Bar */}
+                        {/* 
+                        <MenuItem component={RouterLink} to="/afspraak" onClick={handleCloseNavMenu} sx={menuItemStyle('/afspraak')}>
+                            <ListItemIcon><LibraryBooksIcon fontSize="small" /></ListItemIcon>
+                            <ListItemText>{language === 'nl' ? 'Mijn Portaal' : 'My Portal'}</ListItemText>
+                        </MenuItem>
+                        <MenuItem component={RouterLink} to="/mijn-content" onClick={handleCloseNavMenu} sx={menuItemStyle('/mijn-content')}>
+                            <ListItemIcon><WorkspacePremiumIcon fontSize="small" /></ListItemIcon>
+                            <ListItemText>{language === 'nl' ? 'Mijn Content' : 'My Content'}</ListItemText>
+                        </MenuItem> 
+                        */}
+                        <Divider sx={{ my: 1 }} />
+                        {/* Keep Logout Button */}
+                        <MenuItem onClick={() => { handleLogout(); handleCloseNavMenu(); }}>
+                            <ListItemIcon><LogoutIcon fontSize="small" /></ListItemIcon>
+                            <ListItemText>{language === 'nl' ? 'Uitloggen' : 'Logout'}</ListItemText>
+                        </MenuItem>
                     </Box>
-                  ) : (
-                     <MenuItem 
-                        component={RouterLink} 
-                        to="/login"
-                        onClick={handleCloseNavMenu}
-                        selected={isActivePath('/login')}
-                        sx={menuItemStyle('/login')}
-                     >
-                        {translations[language].navigation.login}
-                     </MenuItem>
-                  )}
-                </Menu>
-            </Box>
+                 )}
+              </Menu>
           </Box>
         </Toolbar>
       </Container>
@@ -424,4 +740,4 @@ const Navigation = () => {
   );
 };
 
-export default Navigation; 
+export default NavigationComponent; 

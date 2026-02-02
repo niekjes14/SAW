@@ -22,6 +22,7 @@ import {
 } from '@mui/icons-material';
 import { useNavigate } from 'react-router-dom';
 import { useTheme } from '@mui/material/styles';
+import PageHeader from './PageHeader';
 
 const services = [
   {
@@ -68,22 +69,10 @@ const Diensten = () => {
 
   return (
     <>
-      <Box
-        sx={{
-          bgcolor: 'primary.light',
-          py: 8,
-          mb: 6
-        }}
-      >
-        <Container maxWidth="lg">
-          <Typography variant="h2" align="center" sx={{ mb: 6, fontFamily: theme.typography.h2.fontFamily }}>
-            Mijn Diensten
-          </Typography>
-          <Typography variant="h5" align="center" color="text.secondary" paragraph>
-            Ontdek hoe ik je kan helpen bij het bereiken van je carrièredoelen
-          </Typography>
-        </Container>
-      </Box>
+      <PageHeader 
+        title="Mijn Diensten" 
+        subtitle="Ontdek hoe ik je kan helpen bij het bereiken van je carrièredoelen" 
+      />
 
       <Container maxWidth="lg" sx={{ mb: 8 }}>
         <Grid container spacing={6}>

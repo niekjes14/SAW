@@ -44,6 +44,34 @@
         </a>
       </div>
       
+      <div class="premium-content">
+        <h2>Ontgrendel Premium Content</h2>
+        <p>Krijg toegang tot exclusieve tips, oefeningen en templates die je helpen om sneller te groeien in je carrière.</p>
+        
+        <div class="premium-features">
+          <div class="feature">
+            <span class="feature-icon">✓</span>
+            <span class="feature-text">Uitgebreide zelfcoaching oefeningen</span>
+          </div>
+          <div class="feature">
+            <span class="feature-icon">✓</span>
+            <span class="feature-text">Professionele CV en sollicitatie templates</span>
+          </div>
+          <div class="feature">
+            <span class="feature-icon">✓</span>
+            <span class="feature-text">Stap-voor-stap instructies voor carrièregroei</span>
+          </div>
+        </div>
+        
+        <div class="premium-cta">
+          <div class="premium-box">
+            <h3>Start Vandaag</h3>
+            <p>Ontdek hoe je zonder hulp grote stappen kunt zetten in jouw professionele ontwikkeling.</p>
+            <a href="http://localhost:3005/diensten/zelfcoaching?scrollTo=pakketten" class="cta-button">Bekijk Premium Pakketten</a>
+          </div>
+        </div>
+      </div>
+      
       <div class="app-testimonials">
         <h2>Ervaringen</h2>
         <div class="app-testimonial">

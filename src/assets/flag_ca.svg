@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 6 3" preserveAspectRatio="xMidYMid meet">
+  <rect width="6" height="3" fill="#f00"/>
+  <rect width="2" height="3" x="2" fill="#fff"/>
+  <path fill="none" stroke="#f00" stroke-width="0.0001" d="M3 0L3 3"/>
+  <image xlink:href="https://upload.wikimedia.org/wikipedia/commons/d/d9/Flag_of_Canada_%28Pantone%29.svg" width="6" height="3" preserveAspectRatio="xMidYMid meet"/>
+</svg> 

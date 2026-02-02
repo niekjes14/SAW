@@ -26,7 +26,6 @@ yarn-error.log*
 *.code-workspace
 
 # Large media files (consider Git LFS if needed)
-*.PNG
 /photos/
 
 # Generated code
